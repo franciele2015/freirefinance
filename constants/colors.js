@@ -1,0 +1,15 @@
+export const colors = {
+    primary: '#377CC8',
+    secondary: '#9DA7D0',
+    background: '#F5F5F5',
+    text: '#242424',    
+    primaryText: '#666666',
+    secondaryText: '#B1B1B1',
+    brandColoursRed: '#E0533D',
+    brandColoursGreen: '#469B88',
+    brandColoursYellow: '#EED868',
+    brandColoursPink: '#E78C9D',
+    brandColoursPurple: '#A77BCA',
+    baseColoursBlack: '#242424',
+    baseColoursWhite: '#FFFFFF',    
+}

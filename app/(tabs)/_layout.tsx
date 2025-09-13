@@ -1,45 +1,68 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-import { Platform } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { StyleSheet, View } from 'react-native';
+import { colors } from "../../constants/colors";
+import AddTransactions from './add-transactions';
+import index from "./index";
+import SplashScreen from "./splash";
+import Summary from './summary';
 
-import { HapticTab } from '@/components/HapticTab';
-import { IconSymbol } from '@/components/ui/IconSymbol';
-import TabBarBackground from '@/components/ui/TabBarBackground';
-import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
+const Tab = createBottomTabNavigator();
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function TabsLayout() {
   return (
-    <Tabs
+    <Tab.Navigator initialRouteName="Splash"
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-        tabBarBackground: TabBarBackground,
-        tabBarStyle: Platform.select({
-          ios: {
-            // Use a transparent background on iOS to show the blur effect
-            position: 'absolute',
-          },
-          default: {},
-        }),
+        headerStyle: { backgroundColor: colors.primary },
+        headerTintColor: colors.baseColoursWhite ,
+        headerTitleAlign: 'center',
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.secondary, 
+        tabBarStyle: { 
+          height: 60, 
+          paddingTop: 5,          
+          backgroundColor: colors.background 
+        },                        
+
       }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
+      <Tab.Screen name="Splash" component={SplashScreen} options={{ headerShown: false }} />
+      <Tab.Screen 
+        name="index" component={index} 
+        options={{ 
+          title: 'Transações', 
+          tabBarIcon: ({ color }) => (
+            <MaterialIcons name="attach-money" size={28} color={color} />
+        )}} />
+      <Tab.Screen 
+        name="add-transactions" component={AddTransactions} 
+        options={{ 
+          title: 'Adicionar Transação',
+          tabBarLabel: "",
+          tabBarIcon: ( ) => (
+            <View style={styles.addButton}>
+              <MaterialIcons name="add" size={40} color={colors.baseColoursWhite} />
+            </View>
+          )
+        }} />
+      <Tab.Screen 
+        name="summary" component={Summary} 
+        options={{ 
+          title: 'Resumo',
+          tabBarIcon: ({ color }) => (
+              <MaterialIcons name="pie-chart" size={28} color={color} />
+        )}} />
+    </Tab.Navigator>
   );
 }
+
+const styles = StyleSheet.create({
+  addButton: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center', 
+    height: 64,  
+    width: 64, 
+    borderRadius: 32, 
+    backgroundColor: colors.primary,
+  }
+})
